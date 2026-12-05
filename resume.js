@@ -1,8 +1,8 @@
-// Small meta lines separate their parts with a quiet gray "//" instead of "·".
+// Style separators in project and certificate metadata.
 document.querySelectorAll('.cv-meta,.certificate-meta>span:first-child').forEach(el => {
-  const node = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.includes(' · '));
+  const node = [...el.childNodes].find(n => n.nodeType === 3 && n.textContent.includes(' // '));
   if (!node) return;
-  const parts = node.textContent.split(' · '), frag = document.createDocumentFragment();
+  const parts = node.textContent.split(' // '), frag = document.createDocumentFragment();
   parts.forEach((part, i) => {
     if (i) { const sep = document.createElement('i'); sep.className = 'meta-sep'; sep.setAttribute('aria-hidden', 'true'); sep.textContent = '//'; frag.append(' ', sep, ' '); }
     frag.append(part);
@@ -65,7 +65,7 @@ document.querySelectorAll('.cv-meta,.certificate-meta>span:first-child').forEach
       ]
     },
     vtb: {
-      title: 'VTB · training and case',
+      title: 'VTB // training and case',
       photos: [
         ['vtb-stage', 'VTB event participants on stage'],
         ['vtb-team', 'Team photo at the VTB event'],
@@ -85,7 +85,7 @@ document.querySelectorAll('.cv-meta,.certificate-meta>span:first-child').forEach
       ]
     },
     vtb: {
-      title: 'ВТБ · обучение и кейс',
+      title: 'ВТБ // обучение и кейс',
       photos: [
         ['vtb-stage', 'Участники мероприятия ВТБ на сцене'],
         ['vtb-team', 'Командная фотография на мероприятии ВТБ'],
