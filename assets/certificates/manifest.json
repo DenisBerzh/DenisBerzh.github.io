@@ -28,6 +28,17 @@
     "cefr": "B2"
   },
   {
+    "id": "vk-case-champ-2026",
+    "title": "VK Case Champ 2026",
+    "kind": "Диплом финалиста",
+    "year": "2026",
+    "pdf": "assets/certificates/vk-case-champ-2026.pdf",
+    "image": "assets/certificates/vk-case-champ-2026.jpg",
+    "sha256": "f6b5db2df1ea22617567715926291a6a8fba601fa317e697e661853062b62d88",
+    "source_sha256": "ccb90615c43d17bdd1cbccd8d2875fe9215dba6e1332020d9528e70a389035ae",
+    "public_copy": "color-corrected scan"
+  },
+  {
     "id": "branding-award-2026",
     "title": "Брендинг в эпоху платформенной экономики",
     "kind": "Диплом · II место",

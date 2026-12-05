@@ -859,7 +859,8 @@ html:has(> body.viewer-open){scrollbar-gutter:stable;background:#444}
 /* 25. Награды на планшете: три колонки по ~200px давали названия в три строки
        и крошечные превью дипломов. Две колонки — как у соседнего блока
        «Участие и обучение» на этой же ширине. */
-@media(min-width:721px) and (max-width:1000px){.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:721px) and (max-width:1199px){.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1200px){.awards-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 /* 26. Фото с мероприятий внутри текста резюме (до 1280px) не крупнее соседних
        блоков: 520px выбивались из ритма колонки текста. */
