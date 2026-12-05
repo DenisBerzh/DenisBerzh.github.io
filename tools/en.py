@@ -102,6 +102,7 @@ T = {
 "02 / Аналитик команды": "02 / Team analyst",
 "Команда вышла в финал.": "Our team reached the finals.",
 "На данных 9 754 сообществ ВКонтакте выделил сегменты продавцов и оценил, какую долю заказов даёт каждый. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над интерактивным прототипом, который показывал, как покупатель оформляет заказ внутри ВК, а продавец обрабатывает его в кабинете.": "Used data from 9,754 VK communities to segment sellers and estimate each segment’s share of orders. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on an interactive prototype showing how buyers could place orders within VK and how sellers could manage them from their dashboard.",
+"Открыть прототип": "Open prototype",
 "03 / Курсовая работа // 2026 // Отлично": "03 / Coursework // 2026 // Top grade",
 "Разработал стратегию развития нового B2B-направления: позиционирование, коммуникация с корпоративной аудиторией, план на 6 месяцев, бюджет и KPI. Финансово обосновал жизнеспособность решения.":
  "Developed a strategy for a new B2B line: positioning, communication with corporate clients, a 6-month plan, budget and KPIs. Built the financial case for its viability.",
