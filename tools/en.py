@@ -246,6 +246,8 @@ T = {
 "Исследование // по заказу компании": "Research // commissioned by the company",
 "Опрос ~100 человек и 7 глубинных интервью. Показал, что вода из одной скважины может отличаться в цене более чем в 2 раза за счёт бренда. Сам защитил рекомендации по ребрендингу, заказчик принял их все.":
  "Survey of ~100 people and 7 in-depth interviews. Showed that branding alone can make water from the same well differ in price by more than 2×. Presented the rebranding recommendations myself; the client accepted them all.",
+"Аналитик команды // Финалист": "Team analyst // Finalist",
+"Выделил сегменты продавцов по данным 9 754 сообществ ВКонтакте. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над прототипом покупки и обработки заказов внутри ВК.": "Used data from 9,754 VK communities to segment sellers. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on a prototype for placing and managing orders within VK.",
 "Командный проект // 3 дня": "Team project // 3 days",
 "Построили модель на данных по всей Москве, которая находит лучшие места для банкоматов. Защитили решение перед представителями банка.":
  "Built a data model covering all of Moscow that finds the best ATM locations. Defended the solution in front of the bank’s representatives.",
