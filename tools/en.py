@@ -99,18 +99,21 @@ T = {
 "ООО «Неровилль»": "Nerovill LLC",
 "Исследование по заказу компании: опрос ~100 человек и 7 глубинных интервью. Показал на примерах брендов, что вода из одной скважины может отличаться в цене более чем в 2 раза. Лично защитил рекомендации по ребрендингу — заказчик принял их все.":
  "Research commissioned by the company: a survey of ~100 people and 7 in-depth interviews. Showed, with brand examples, that water from the same well can differ in price by more than 2×. Personally presented the rebranding recommendations, and the client accepted all of them.",
-"02 / Курсовая работа // 2026 // Отлично": "02 / Coursework // 2026 // Top grade",
+"02 / Аналитик команды": "02 / Team analyst",
+"Команда вышла в финал.": "Our team reached the finals.",
+"На данных 9 754 сообществ ВКонтакте выделил сегменты продавцов и оценил, какую долю заказов даёт каждый. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над интерактивным прототипом, который показывал, как покупатель оформляет заказ внутри ВК, а продавец обрабатывает его в кабинете.": "Used data from 9,754 VK communities to segment sellers and estimate each segment’s share of orders. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on an interactive prototype showing how buyers could place orders within VK and how sellers could manage them from their dashboard.",
+"03 / Курсовая работа // 2026 // Отлично": "03 / Coursework // 2026 // Top grade",
 "Разработал стратегию развития нового B2B-направления: позиционирование, коммуникация с корпоративной аудиторией, план на 6 месяцев, бюджет и KPI. Финансово обосновал жизнеспособность решения.":
  "Developed a strategy for a new B2B line: positioning, communication with corporate clients, a 6-month plan, budget and KPIs. Built the financial case for its viability.",
-"03 / Курсовая работа // 2025 // Отлично": "03 / Coursework // 2025 // Top grade",
+"04 / Курсовая работа // 2025 // Отлично": "04 / Coursework // 2025 // Top grade",
 "Базовая линейка одежды": "Basic apparel line",
 "Сформировал go-to-market модель для 5 товарных категорий: целевая аудитория, ценностное предложение, ассортимент, цены, каналы продаж и бюджет запуска.":
  "Built a go-to-market model for 5 product categories: target audience, value proposition, range, pricing, sales channels and launch budget.",
-"04 / Аналитика и защита решений": "04 / Analytics & pitching",
+"05 / Аналитика и защита решений": "05 / Analytics & pitching",
 "Кейс-чемпионат ВТБ": "VTB Bank case championship",
 "За три дня командой построили модель на данных по всей Москве, которая определяет лучшие места для банкоматов. Защитили решение перед представителями банка.":
  "In three days our team built a data model covering all of Moscow that identifies the best locations for ATMs. We pitched the solution to the bank’s representatives.",
-"05 / Работа с командами": "05 / Team leadership",
+"06 / Работа с командами": "06 / Team leadership",
 "«Я в деле»": "Ya v Dele",
 "Наставник двух команд: обучение, задачи и дедлайны, поддержка участников. Обе команды довели свои проекты до защиты. Ранее — участник проекта «БЕЗ ТАБУ».":
  "Mentor to two teams in a youth entrepreneurship programme: training, tasks and deadlines, support for participants. Both teams took their projects through to the final pitch. Earlier — participant in the “BEZ TABU” educational project.",
