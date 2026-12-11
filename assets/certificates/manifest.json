@@ -28,6 +28,16 @@
     "cefr": "B2"
   },
   {
+    "id": "changellenge-cup-moscow-2026-alfa-diploma",
+    "title": "Changellenge Cup Moscow 2026",
+    "kind": "Диплом // II место в секции Альфа-Банка",
+    "year": "2026",
+    "pdf": "assets/certificates/changellenge-cup-moscow-2026-alfa-diploma.pdf",
+    "image": "assets/certificates/changellenge-cup-moscow-2026-alfa-diploma.jpg",
+    "original_filename": "Диплом.pdf",
+    "sha256": "28de2d15becc11bceeea416207bbbe1ee50ca6f6b53b6902c3adf98168929b39"
+  },
+  {
     "id": "vk-case-champ-2026",
     "title": "VK Case Champ 2026",
     "kind": "Диплом финалиста",

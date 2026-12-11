@@ -99,22 +99,22 @@ T = {
 "ООО «Неровилль»": "Nerovill LLC",
 "Исследование по заказу компании: опрос ~100 человек и 7 глубинных интервью. Показал на примерах брендов, что вода из одной скважины может отличаться в цене более чем в 2 раза. Лично защитил рекомендации по ребрендингу — заказчик принял их все.":
  "Research commissioned by the company: a survey of ~100 people and 7 in-depth interviews. Showed, with brand examples, that water from the same well can differ in price by more than 2×. Personally presented the rebranding recommendations, and the client accepted all of them.",
-"02 / Аналитик команды": "02 / Team analyst",
+"03 / Аналитик команды": "03 / Team analyst",
 "Команда вышла в финал.": "Our team reached the finals.",
 "На данных 9 754 сообществ ВКонтакте выделил сегменты продавцов и оценил, какую долю заказов даёт каждый. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над интерактивным прототипом, который показывал, как покупатель оформляет заказ внутри ВК, а продавец обрабатывает его в кабинете.": "Used data from 9,754 VK communities to segment sellers and estimate each segment’s share of orders. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on an interactive prototype showing how buyers could place orders within VK and how sellers could manage them from their dashboard.",
 "Открыть прототип": "Open prototype",
-"03 / Курсовая работа // 2026 // Отлично": "03 / Coursework // 2026 // Top grade",
+"04 / Курсовая работа // 2026 // Отлично": "04 / Coursework // 2026 // Top grade",
 "Разработал стратегию развития нового B2B-направления: позиционирование, коммуникация с корпоративной аудиторией, план на 6 месяцев, бюджет и KPI. Финансово обосновал жизнеспособность решения.":
  "Developed a strategy for a new B2B line: positioning, communication with corporate clients, a 6-month plan, budget and KPIs. Built the financial case for its viability.",
-"04 / Курсовая работа // 2025 // Отлично": "04 / Coursework // 2025 // Top grade",
+"05 / Курсовая работа // 2025 // Отлично": "05 / Coursework // 2025 // Top grade",
 "Базовая линейка одежды": "Basic apparel line",
 "Сформировал go-to-market модель для 5 товарных категорий: целевая аудитория, ценностное предложение, ассортимент, цены, каналы продаж и бюджет запуска.":
  "Built a go-to-market model for 5 product categories: target audience, value proposition, range, pricing, sales channels and launch budget.",
-"05 / Аналитика и защита решений": "05 / Analytics & pitching",
+"06 / Аналитика и защита решений": "06 / Analytics & pitching",
 "Кейс-чемпионат ВТБ": "VTB Bank case championship",
 "За три дня командой построили модель на данных по всей Москве, которая определяет лучшие места для банкоматов. Защитили решение перед представителями банка.":
  "In three days our team built a data model covering all of Moscow that identifies the best locations for ATMs. We pitched the solution to the bank’s representatives.",
-"06 / Работа с командами": "06 / Team leadership",
+"07 / Работа с командами": "07 / Team leadership",
 "«Я в деле»": "Ya v Dele",
 "Наставник двух команд: обучение, задачи и дедлайны, поддержка участников. Обе команды довели свои проекты до защиты. Ранее — участник проекта «БЕЗ ТАБУ».":
  "Mentor to two teams in a youth entrepreneurship programme: training, tasks and deadlines, support for participants. Both teams took their projects through to the final pitch. Earlier — participant in the “BEZ TABU” educational project.",
@@ -370,6 +370,23 @@ T = {
 "Программа развития молодёжного предпринимательства // Москва": "Moscow youth entrepreneurship programme",
 "Предпринимательский курс.": "Entrepreneurship course.",
 ": Я в деле": ": Ya v Dele",
+# Alpha Weekends and Changellenge award (2026-12-07)
+"02 / Аналитик команды": "02 / Team analyst",
+"«Альфа Выходные»": "Alpha Weekends",
+"2-е место команды в секции Альфа-Банка на Changellenge Cup Moscow 2026.": "Our team placed second in Alfa-Bank’s track at Changellenge Cup Moscow 2026.",
+"Командой предложили концепцию тематических городских маршрутов на выходные. Я сравнил продукты Альфа-Банка с российскими и зарубежными аналогами и проанализировал результаты опроса для концепции.": "Our team proposed themed routes for weekends in the city. I compared Alfa-Bank’s products with Russian and international alternatives and analysed survey responses to inform the concept.",
+"Смотреть диплом": "View diploma",
+"Аналитик команды // 2026": "Team analyst // 2026",
+"Кейс-концепция тематических городских маршрутов. Сравнил банковские продукты с аналогами и проанализировал результаты опроса.": "Case competition concept for themed city routes. Compared banking products with alternatives and analysed survey responses.",
+"Секция Альфа-Банка // Changellenge Cup Moscow 2026": "Alfa-Bank’s track // Changellenge Cup Moscow 2026",
+"2-е место команды": "2nd place, team",
+"5 дипломов // 2025–2026": "5 diplomas // 2025–2026",
+"Смотреть: Changellenge Cup Moscow 2026 — диплом за 2-е место в секции Альфа-Банка": "View: Changellenge Cup Moscow 2026, 2nd-place diploma for Alfa-Bank’s track",
+"Диплом за 2-е место в секции Альфа-Банка на Changellenge Cup Moscow 2026": "2nd-place diploma for Alfa-Bank’s track at Changellenge Cup Moscow 2026",
+"7 декабря 2026": "7 December 2026",
+"Changellenge // секция Альфа-Банка": "Changellenge // Alfa-Bank’s track",
+"Кейс «Альфа Выходные».": "Alpha Weekends case.",
+"Смотреть кейс": "View case study",
 # publication link (2026-10-20)
 "Читать статью ↗": "Read the article (in Russian) ↗",
 "Резюме Дениса Бержанина: студент-маркетолог, 3-й курс Финансового университета. Проекты, инструменты, английский B2, награды и сертификаты, PDF для скачивания.":
