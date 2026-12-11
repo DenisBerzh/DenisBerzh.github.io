@@ -378,6 +378,7 @@ T = {
 "2-е место команды в секции Альфа-Банка на Changellenge Cup Moscow 2026.": "Our team placed second in Alfa-Bank’s track at Changellenge Cup Moscow 2026.",
 "Командой предложили концепцию тематических городских маршрутов на выходные. Я сравнил продукты Альфа-Банка с российскими и зарубежными аналогами и проанализировал результаты опроса для концепции.": "Our team proposed themed routes for weekends in the city. I compared Alfa-Bank’s products with Russian and international alternatives and analysed survey responses to inform the concept.",
 "Смотреть диплом": "View diploma",
+"Открыть демо «Альфа Выходных»": "Try Alpha Weekends prototype (in Russian)",
 "Аналитик команды // 2026": "Team analyst // 2026",
 "Кейс-концепция тематических городских маршрутов. Сравнил банковские продукты с аналогами и проанализировал результаты опроса.": "Case competition concept for themed city routes. Compared banking products with alternatives and analysed survey responses.",
 "Секция Альфа-Банка // Changellenge Cup Moscow 2026": "Alfa-Bank’s track // Changellenge Cup Moscow 2026",
