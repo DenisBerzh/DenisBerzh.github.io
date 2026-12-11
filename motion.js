@@ -12,7 +12,7 @@
 
   // Native dialog keeps the background inert. Explicit wrapping keeps Tab inside the page instead of moving to browser chrome.
   const menu=document.querySelector('#menu'), toggle=document.querySelector('.menu-toggle');
-  let closing=null, opening;
+  let closing=null, opening, menuDestination=null;
   const openMenu=()=>{
     if(menu.open || closing || body.classList.contains('page-leaving'))return;
     menu.showModal();body.classList.add('menu-open');toggle.setAttribute('aria-expanded','true');
@@ -42,7 +42,11 @@
     if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}
     else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
   });
-  menu.addEventListener('close',()=>{body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.focus({preventScroll:true});});
+  menu.addEventListener('close',()=>{
+    body.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');
+    // Native close can arrive after the link has already focused its section.
+    const focusTarget=menuDestination || toggle;menuDestination=null;focusTarget.focus({preventScroll:true});
+  });
   menu.addEventListener('click',event=>{
     if(event.target!==menu)return;
     const r=menu.getBoundingClientRect();
@@ -90,13 +94,15 @@
       if(entryStopped)return;
       label.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease-out',fill:'forwards'});
       await animate(curtain,[{transform:'translateY(0)'},{transform:'translateY(-125vh)'}],{duration:900,easing:'cubic-bezier(.76,0,.24,1)'});
-      finishEntry();
+      if(!entryStopped)finishEntry();
     },mode==='intro'?1000:120));
     entryTimers.push(setTimeout(finishEntry,4000));
   }
   // Let visitors dismiss the short intro without activating a covered link.
-  curtain.addEventListener('click', event => {if(root.dataset.motionEntry==='intro'){event.preventDefault();event.stopPropagation();finishEntry();}});
-  document.addEventListener('keydown', event => {if(root.dataset.motionEntry==='intro'){finishEntry();}});
+  // Skipping the cover must also skip the CSS delay that was waiting behind it.
+  const skipEntry=()=>{root.classList.remove('motion-intro');finishEntry();};
+  curtain.addEventListener('click', event => {if(root.dataset.motionEntry==='intro'){event.preventDefault();event.stopPropagation();skipEntry();}});
+  document.addEventListener('keydown', event => {if(root.dataset.motionEntry==='intro')skipEntry();});
   let navigating=false;
   document.addEventListener('click',async event=>{
     const link=event.target.closest('a[href]');
@@ -107,15 +113,15 @@
     if(same && url.hash && link.closest('#menu')){
       const section=document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if(!section)return;
-      event.preventDefault();await closeMenu();
-      section.scrollIntoView({behavior:canMove()?'smooth':'instant'});
+      event.preventDefault();menuDestination=section;
       if(!section.hasAttribute('tabindex'))section.setAttribute('tabindex','-1');
+      await closeMenu();section.scrollIntoView({behavior:canMove()?'smooth':'instant'});
       section.focus({preventScroll:true});history.pushState(null,'',url.href);return;
     }
     if(same || (!/(?:^|\/)(?:index|resume)\.html$/.test(url.pathname) && !url.pathname.endsWith('/')))return;
     event.preventDefault();if(navigating)return;navigating=true;
     finishEntry();await closeMenu();
-    if(canMove()){
+    if(canMove() && !url.hash){
       // The word is in the language of the page being opened, so the language switch does not swap it under the curtain.
       const toEn=/^\/en\//.test(url.pathname), toCv=/resume\.html$/.test(url.pathname);
       label.textContent=toCv?(toEn?'CV':'Резюме'):(toEn?'Portfolio':'Портфолио');
@@ -228,29 +234,35 @@
   if(marquee){
     const PUSH=.75;   // how far the scroll drags the name, px per px scrolled
     const EASE=.12;   // per-frame catch-up; lower = softer
-    let shift=0, target=0, frame=0;
-    const stepMarquee=()=>{
-      const gap=target-shift;
-      const settled=Math.abs(gap)<.05;
-      shift=settled?target:shift+gap*EASE;
-      const unit=marquee.scrollWidth/3;
+    let shift=0, target=0, frame=0, last=0, unit=0, near=true;
+    const stepMarquee=now=>{
+      const dt=last?Math.min((now-last)/(1000/60),3):1;last=now;
+      const gap=target-shift,settled=Math.abs(gap)<.05;
+      shift=settled?target:shift+gap*(1-Math.pow(1-EASE,dt));
       const drawn=unit>0?((shift%unit)+unit)%unit-unit:shift;
       marquee.style.translate=`${drawn.toFixed(2)}px`;
-      frame=settled?0:requestAnimationFrame(stepMarquee);
+      if(settled){frame=0;last=0;}else frame=requestAnimationFrame(stepMarquee);
     };
     const queueMarquee=()=>{
-      if(!canMove())return;
+      if(!canMove() || !near || document.hidden)return;
       target=-scrollY*PUSH;
       if(!frame)frame=requestAnimationFrame(stepMarquee);
     };
+    const measure=()=>{unit=marquee.scrollWidth/3;queueMarquee();};
+    const stopFrame=()=>{cancelAnimationFrame(frame);frame=0;last=0;};
+    if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+      if(near===entry.isIntersecting)return;
+      near=entry.isIntersecting;
+      if(near){shift=-scrollY*PUSH;queueMarquee();}else stopFrame();
+    },{rootMargin:'120px 0px'}).observe(marquee.closest('.hero'));
+    if('ResizeObserver' in window)new ResizeObserver(measure).observe(marquee);
+    document.fonts?.ready.then(measure);
     addEventListener('scroll',queueMarquee,{passive:true});
-    addEventListener('resize',queueMarquee);
-    addEventListener('pageshow',queueMarquee);
-    resetMarquee=()=>{shift=0;target=0;marquee.style.translate='';
-      cancelAnimationFrame(frame);frame=0;};
-    reduced.addEventListener('change',resetMarquee);
-    if(body.classList.contains('motion-paused'))resetMarquee();
-    else queueMarquee();   // pick up the current scroll position after reload
+    addEventListener('resize',measure);
+    addEventListener('pageshow',measure);
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopFrame();else queueMarquee();});
+    resetMarquee=()=>{stopFrame();shift=target=0;marquee.style.translate='';};
+    measure();
   }
 
   // Footer reveal shifts its contents, never the document's flow or scroll position.
@@ -284,6 +296,7 @@
       group.forEach(node=>inner.append(node));line.append(inner);element.append(line);
     });
   };
+  const activeCounters=new Set();
   const countUp=element=>{
     const node=element.firstChild;
     if(!node || node.nodeType!==3)return;
@@ -296,53 +309,69 @@
     const delay=row?Number(getComputedStyle(row).getPropertyValue('--d')||0)*90:0;
     const duration=row?1600:1300,start=performance.now()+delay;
     const ease=p=>1-Math.pow(1-p,3);
+    const finish=()=>{node.textContent=text;if(fill){fill.style.transform='';fill.parentElement.style.setProperty('--v',target/100);}activeCounters.delete(finish);};
+    activeCounters.add(finish);
     const tick=now=>{
+      if(!activeCounters.has(finish))return;
       const p=Math.max(0,Math.min(1,(now-start)/duration)),v=ease(p);
       node.textContent=format(target*v);
       if(fill){fill.style.transform=`scaleX(${(target/100)*v})`;fill.parentElement.style.setProperty('--v',(target/100)*v);}
       if(p<1 && canMove())requestAnimationFrame(tick);
-      else{node.textContent=text;if(fill){fill.style.transform='';fill.parentElement.style.setProperty('--v',target/100);}}
+      else finish();
     };
     node.textContent=format(0);requestAnimationFrame(tick);
   };
-  if('IntersectionObserver' in window && canMove()){
-    document.querySelectorAll('.about h2,.portfolio-heading,.contact h2,.resume-section-heading h2,.category-name,.award-result>span').forEach(element=>{
-      element.removeAttribute('data-reveal');element.setAttribute('data-split','');splitLines(element);
-    });
-    document.querySelectorAll('.portfolio-card:not([hidden]),.certificate-card,.event-photo').forEach(element=>{
-      element.setAttribute('data-wipe','');
-      element.style.setProperty('--d',[...element.parentElement.children].filter(c=>!c.hidden).indexOf(element)%3);
-    });
-    document.querySelectorAll('.language-score,.skill-pct').forEach(element=>element.setAttribute('data-count',''));
-    document.querySelectorAll('.round-link').forEach(element=>element.setAttribute('data-pop',''));
+  let prepared=false, entranceObserver, revealObserver;
+  const enableEntrances=()=>{
+    if(!('IntersectionObserver' in window) || !canMove() || root.classList.contains('motion-ready'))return;
+    if(!prepared){
+      prepared=true;
+      document.querySelectorAll('.about h2,.portfolio-heading,.contact h2,.resume-section-heading h2,.category-name,.award-result>span').forEach(element=>{
+        element.removeAttribute('data-reveal');element.setAttribute('data-split','');splitLines(element);
+      });
+      document.querySelectorAll('.portfolio-card:not([hidden]),.certificate-card,.event-photo').forEach(element=>{
+        element.setAttribute('data-wipe','');
+        element.style.setProperty('--d',[...element.parentElement.children].filter(c=>!c.hidden).indexOf(element)%3);
+      });
+      document.querySelectorAll('.language-score,.skill-pct').forEach(element=>element.setAttribute('data-count',''));
+      document.querySelectorAll('.round-link').forEach(element=>element.setAttribute('data-pop',''));
+    }
     const entrances=[...document.querySelectorAll('[data-split],[data-wipe],[data-count],[data-pop]')];
     // On screen at load: shown as is. Only what scrolling reaches gets an entrance.
     entrances.forEach(element=>{const r=element.getBoundingClientRect();if(r.top<innerHeight && r.bottom>0)element.classList.add('visible');});
     // Bars of tools still below the fold start empty; countUp fills them in step with the number.
     document.querySelectorAll('.skill-pct[data-count]:not(.visible)').forEach(element=>{const fill=element.closest('.tool')?.querySelector('.skill-fill');if(fill){fill.style.transform='scaleX(0)';fill.parentElement.style.setProperty('--v',0);}});
-    const entranceObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{
+    entranceObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{
       if(!entry.isIntersecting)return;
       entry.target.classList.add('visible');
       if(entry.target.hasAttribute('data-count') && canMove())countUp(entry.target);
       entranceObserver.unobserve(entry.target);
     });},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
     entrances.filter(element=>!element.classList.contains('visible')).forEach(element=>entranceObserver.observe(element));
-  }
-  if('IntersectionObserver' in window && canMove()){
     // What is already on screen when the page opens stays put: hiding it only to fade it
     // back in reads as the page jumping. Only content reached by scrolling is revealed.
     document.querySelectorAll('[data-reveal]').forEach(element=>{const r=element.getBoundingClientRect();if(r.top<innerHeight && r.bottom>0)element.classList.add('visible');});
     root.classList.add('motion-ready');
-    const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});},{threshold:.1});
-    document.querySelectorAll('[data-reveal]:not(.visible)').forEach(element=>observer.observe(element));
-  }
+    revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}});},{threshold:.1});
+    document.querySelectorAll('[data-reveal]:not(.visible)').forEach(element=>revealObserver.observe(element));
+  };
+  const disableEntrances=()=>{
+    entranceObserver?.disconnect();revealObserver?.disconnect();
+    root.classList.remove('motion-ready','motion-intro');
+    activeCounters.forEach(finish=>finish());
+    // Off-screen skill bars were primed at zero for the next reveal. Restore the authored value.
+    document.querySelectorAll('.skill-track .skill-fill').forEach(fill=>{
+      fill.style.transform='';fill.parentElement.style.setProperty('--v',getComputedStyle(fill).getPropertyValue('--p'));
+    });
+  };
+  enableEntrances();
   const resetMotion=()=>{
     hideHover();resetMarquee();cancelAnimationFrame(magnetFrame);magnetFrame=0;magnetTime=0;
     magnets.forEach(m=>{m.x=m.y=m.vx=m.vy=m.tx=m.ty=0;m.element.style.translate='';if(m.text)m.text.style.translate='';});
     if(!canMove()){
-      finishEntry();root.classList.remove('motion-ready');
+      finishEntry();disableEntrances();
       document.getAnimations().forEach(animation=>{if(animation.effect?.target?.closest?.('.menu,.page-curtain,[data-reveal],.portfolio-card'))animation.cancel();});
-    }
+    }else enableEntrances();
     updateScroll();
   };
   const pause=document.querySelector('.pause-motion');

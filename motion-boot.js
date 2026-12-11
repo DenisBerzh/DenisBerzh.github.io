@@ -1,6 +1,7 @@
 // Runs before paint. Storage failures must not gate the content.
 (() => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // A direct link is a request for a specific section, not the opening sequence.
+  if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   try {
     if (sessionStorage.getItem('portfolio.motionPaused') === 'true') return;
     const pending = JSON.parse(sessionStorage.getItem('portfolio.navigation') || 'null');

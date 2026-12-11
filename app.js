@@ -125,19 +125,34 @@
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', `${open ? labels.close : labels.open}: ${item.querySelector('h3').textContent}`);
   };
+  const expandedExperience = new Set();
+  const linkedExperience = () => {
+    try { return document.getElementById(decodeURIComponent(location.hash.slice(1)))?.closest('.experience-item'); }
+    catch { return null; }
+  };
+  const revealLinkedExperience = () => {
+    const item = linkedExperience();
+    if (item && compact.matches) { expandedExperience.add(item); setItemOpen(item, true); }
+  };
   experience.forEach(item => {
     const toggle = document.createElement('button');
     toggle.type = 'button';
     toggle.className = 'experience-toggle';
     toggle.innerHTML = '<span aria-hidden="true"></span>';
     item.append(toggle);
-    toggle.addEventListener('click', () => setItemOpen(item, item.classList.contains('is-collapsed')));
+    toggle.addEventListener('click', () => {
+      const open = item.classList.contains('is-collapsed');
+      if (open) expandedExperience.add(item); else expandedExperience.delete(item);
+      setItemOpen(item, open);
+    });
   });
   const applyExperience = () => {
     document.querySelector('.experience-list')?.classList.toggle('is-accordion', compact.matches);
-    experience.forEach(item => compact.matches ? setItemOpen(item, false) : item.classList.remove('is-collapsed'));
+    experience.forEach(item => setItemOpen(item, !compact.matches || expandedExperience.has(item)));
+    revealLinkedExperience();
   };
   compact.addEventListener('change', applyExperience);
+  addEventListener('hashchange', revealLinkedExperience);
   applyExperience();
   render();
   let resizeFrame = 0;
