@@ -28,7 +28,7 @@ T = {
 "Исследования рынка и аудитории: опросы, интервью, выводы для команды": "Market and audience research: surveys, interviews, takeaways for the team",
 "Анализ конкурентов и позиционирование": "Competitor analysis and positioning",
 "Помощь с брендингом и маркетинговой аналитикой": "Help with branding and marketing analytics",
-"Формат и график гибкие, готов начать сразу": "Flexible format and schedule, ready to start right away",
+"Ищу стажировку в Москве примерно на 20 часов в неделю": "Seeking a part-time internship in Moscow (~20 hours/week)",
 "Денис Бержанин — маркетолог // исследования и брендинг": "Denis Berzhanin — marketing // research & branding",
 "Денис Бержанин (Denis Berzhanin) — маркетолог // исследования и брендинг": "Denis Berzhanin — marketing // research & branding",
 "Денис Бержанин — маркетолог // исследования и брендинг, портрет и направления работ": "Denis Berzhanin — marketing // research & branding, portrait and areas of work",
@@ -73,10 +73,10 @@ T = {
 "Коротко о результатах": "Key results at a glance",
 "~100 + 7": "~100 + 7",
 "опрошенных и глубинных интервью в исследовании для компании": "survey respondents and in-depth interviews in a research project for a company",
-"2 из 2": "2 of 2",
-"курсовые по маркетингу защищены на «отлично»": "marketing term papers defended with top marks",
-"3 дня": "3 days",
-"кейс-чемпионат ВТБ: модель на данных и защита перед банком": "VTB case championship: a data model and a defence in front of the bank",
+"2-е место": "2nd place",
+"заняла наша команда в секции Альфа-Банка на Changellenge Cup Moscow 2026. Моя роль: аналитик.": "with my team in the Alfa-Bank track at Changellenge Cup Moscow 2026. My role: analyst.",
+"Мой диплом": "View my award certificate",
+"сообщества ВКонтакте я проанализировал для сегментации продавцов. Команда вышла в финал": "VK communities I analysed to identify seller segments. Our team reached the final of",
 "Дальше: визуальные работы": "Next: visual work",
 "Понравилось? Давайте знакомиться": "Like what you see? Let’s get in touch",
 "Скачать CV (PDF)": "Download CV (PDF)",
@@ -103,7 +103,7 @@ T = {
  "Research commissioned by the company: a survey of ~100 people and 7 in-depth interviews. Showed, with brand examples, that water from the same well can differ in price by more than 2×. Personally presented the rebranding recommendations, and the client accepted all of them.",
 "03 / Аналитик команды": "03 / Team analyst",
 "Команда вышла в финал.": "Our team reached the finals.",
-"На данных 9 754 сообществ ВКонтакте выделил сегменты продавцов и оценил, какую долю заказов даёт каждый. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над интерактивным прототипом, который показывал, как покупатель оформляет заказ внутри ВК, а продавец обрабатывает его в кабинете.": "Used data from 9,754 VK communities to segment sellers and estimate each segment’s share of orders. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on an interactive prototype showing how buyers could place orders within VK and how sellers could manage them from their dashboard.",
+"На данных 9 754 сообществ ВКонтакте выделил сегменты продавцов и оценил, какую долю заказов даёт каждый. По моей оценке, на три приоритетных сегмента пришлось 54% заказов в этих данных. Рассчитал размер выборки для A/B-пилота и работал над интерактивным прототипом, который показывал, как покупатель оформляет заказ внутри ВК, а продавец обрабатывает его в кабинете.": "Used data from 9,754 VK communities to segment sellers and estimate each segment’s share of orders. I estimated that the three priority segments accounted for 54% of orders in the dataset. Calculated the sample size for an A/B pilot and worked on an interactive prototype showing how buyers could place orders within VK and how sellers could manage them from their dashboard.",
 "Открыть прототип": "Try the VK prototype (in Russian)",
 "04 / Курсовая работа // 2026 // Отлично": "04 / Coursework // 2026 // Top grade",
 "Разработал стратегию развития нового B2B-направления: позиционирование, коммуникация с корпоративной аудиторией, план на 6 месяцев, бюджет и KPI. Финансово обосновал жизнеспособность решения.":
@@ -250,7 +250,7 @@ T = {
 "Опрос ~100 человек и 7 глубинных интервью. Сравнил цены на бутилированную воду из одной скважины: максимальная более чем вдвое превышала минимальную. Сам защитил рекомендации по ребрендингу, заказчик принял их все.":
  "Survey of ~100 people and 7 in-depth interviews. I compared prices for bottled water from the same source; the highest price was more than twice the lowest. I presented the rebranding recommendations, and the client accepted them all.",
 "Аналитик команды // Финалист": "Team analyst // Finalist",
-"Выделил сегменты продавцов по данным 9 754 сообществ ВКонтакте. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над прототипом покупки и обработки заказов внутри ВК.": "Used data from 9,754 VK communities to segment sellers. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on a prototype for placing and managing orders within VK.",
+"Выделил сегменты продавцов по данным 9 754 сообществ ВКонтакте. По моей оценке, на три приоритетных сегмента пришлось 54% заказов в этих данных. Рассчитал размер выборки для A/B-пилота и работал над прототипом покупки и обработки заказов внутри ВК.": "Used data from 9,754 VK communities to segment sellers. I estimated that the three priority segments accounted for 54% of orders in the dataset. Calculated the sample size for an A/B pilot and worked on a prototype for placing and managing orders within VK.",
 "Командный проект // 3 дня": "Team project // 3 days",
 "Построили модель на данных по всей Москве, которая находит лучшие места для банкоматов. Защитили решение перед представителями банка.":
  "Built a data model covering all of Moscow that finds the best ATM locations. Defended the solution in front of the bank’s representatives.",
@@ -392,6 +392,7 @@ T = {
 "Смотреть кейс": "View case study",
 # publication link (2026-10-20)
 "Читать статью ↗": "Read the article (in Russian) ↗",
+"Аннотация на английском ↗": "Read the English abstract ↗",
 "Резюме Дениса Бержанина: студент-маркетолог, 3-й курс Финансового университета. Проекты, инструменты, английский B2, награды и сертификаты, PDF для скачивания.":
  "CV of Denis Berzhanin, a 3rd-year marketing student at the Financial University: projects, tools, English (B2), awards and certificates, with a downloadable PDF.",
 }
