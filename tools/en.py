@@ -40,6 +40,7 @@ T = {
 "Основная навигация": "Main navigation",
 "Обо мне": "About",
 "Опыт": "Experience",
+"Маркетинговые кейсы": "Marketing cases",
 "Работы": "Work",
 "Резюме": "CV",
 "Контакты": "Contact",
@@ -67,6 +68,7 @@ T = {
  "I specialise in market analysis, consumer behaviour and product positioning.",
 # recruiter journey
 "Написать в Telegram": "Message me on Telegram",
+"Смотреть кейсы": "View marketing cases",
 "Скачать CV": "Download CV",
 "Коротко о результатах": "Key results at a glance",
 "~100 + 7": "~100 + 7",
@@ -75,7 +77,7 @@ T = {
 "курсовые по маркетингу защищены на «отлично»": "marketing term papers defended with top marks",
 "3 дня": "3 days",
 "кейс-чемпионат ВТБ: модель на данных и защита перед банком": "VTB case championship: a data model and a defence in front of the bank",
-"Дальше: мои работы": "Next: my work",
+"Дальше: визуальные работы": "Next: visual work",
 "Понравилось? Давайте знакомиться": "Like what you see? Let’s get in touch",
 "Скачать CV (PDF)": "Download CV (PDF)",
 "Резюме и опыт": "CV and experience",
@@ -102,7 +104,7 @@ T = {
 "03 / Аналитик команды": "03 / Team analyst",
 "Команда вышла в финал.": "Our team reached the finals.",
 "На данных 9 754 сообществ ВКонтакте выделил сегменты продавцов и оценил, какую долю заказов даёт каждый. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над интерактивным прототипом, который показывал, как покупатель оформляет заказ внутри ВК, а продавец обрабатывает его в кабинете.": "Used data from 9,754 VK communities to segment sellers and estimate each segment’s share of orders. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on an interactive prototype showing how buyers could place orders within VK and how sellers could manage them from their dashboard.",
-"Открыть прототип": "Open prototype",
+"Открыть прототип": "Try the VK prototype (in Russian)",
 "04 / Курсовая работа // 2026 // Отлично": "04 / Coursework // 2026 // Top grade",
 "Разработал стратегию развития нового B2B-направления: позиционирование, коммуникация с корпоративной аудиторией, план на 6 месяцев, бюджет и KPI. Финансово обосновал жизнеспособность решения.":
  "Developed a strategy for a new B2B line: positioning, communication with corporate clients, a 6-month plan, budget and KPIs. Built the financial case for its viability.",
@@ -245,8 +247,8 @@ T = {
 # tools
 "Скачать PDF": "Download PDF",
 "Исследование // по заказу компании": "Research // commissioned by the company",
-"Опрос ~100 человек и 7 глубинных интервью. Показал, что вода из одной скважины может отличаться в цене более чем в 2 раза за счёт бренда. Сам защитил рекомендации по ребрендингу, заказчик принял их все.":
- "Survey of ~100 people and 7 in-depth interviews. Showed that branding alone can make water from the same well differ in price by more than 2×. Presented the rebranding recommendations myself; the client accepted them all.",
+"Опрос ~100 человек и 7 глубинных интервью. Сравнил цены на бутилированную воду из одной скважины: максимальная более чем вдвое превышала минимальную. Сам защитил рекомендации по ребрендингу, заказчик принял их все.":
+ "Survey of ~100 people and 7 in-depth interviews. I compared prices for bottled water from the same source; the highest price was more than twice the lowest. I presented the rebranding recommendations, and the client accepted them all.",
 "Аналитик команды // Финалист": "Team analyst // Finalist",
 "Выделил сегменты продавцов по данным 9 754 сообществ ВКонтакте. На три приоритетных сегмента пришлось 54% заказов. Рассчитал размер выборки для A/B-пилота и работал над прототипом покупки и обработки заказов внутри ВК.": "Used data from 9,754 VK communities to segment sellers. Three priority segments accounted for 54% of orders. Calculated the sample size for an A/B pilot and worked on a prototype for placing and managing orders within VK.",
 "Командный проект // 3 дня": "Team project // 3 days",
