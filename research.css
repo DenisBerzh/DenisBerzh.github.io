@@ -1,0 +1,63 @@
+.research {
+  padding-block: var(--gap-section-doc) 0;
+  scroll-margin-top: 20px;
+}
+.research .resume-section-heading h2 {
+  max-width: 22ch;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.research-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(112px, .7fr);
+  column-gap: 4%;
+  padding-block: clamp(28px, 3.2vw, 56px);
+  border-top: 1px solid var(--line);
+  align-items: start;
+}
+.research-entry:last-child {border-bottom: 1px solid var(--line)}
+.research-entry > .subtle {padding-top: 5px}
+.research-entry h3 {
+  font: 500 clamp(24px, 2.5vw, 40px)/1.14 var(--font-display);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+.research-entry div p {
+  max-width: 62ch;
+  margin-top: 14px;
+  font: 400 var(--fs-body)/1.6 var(--font-text);
+}
+.research-entry .research-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 20px;
+  font-size: 14px;
+}
+.research-links a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--muted);
+}
+.research-links a:hover {text-decoration-color: currentColor}
+.research-proof {justify-self: end; width: min(100%, 112px)}
+.research-proof img {display:block; width:100%; height:auto; border-radius:4px}
+@media (max-width: 820px) {
+  .research-entry {grid-template-columns: minmax(0,1fr) 88px; gap: 14px 20px}
+  .research-entry > .subtle {grid-column: 1/-1; padding: 0}
+  .research-entry div:last-child {grid-column: 1/-1}
+}
+@media (max-width: 540px) {
+  .research .resume-section-heading h2 {font-size:clamp(29px,8.2vw,40px)}
+  .research-entry {display:block}
+  .research-entry h3 {margin-top: 10px}
+  .research-proof {display:block; width:84px; margin-top:18px}
+}
+@media print {
+  .research-entry {break-inside:avoid}
+}
+@media (max-width: 400px) {
+  .language-result {flex-wrap:wrap; row-gap:8px}
+  .language-card {min-width:0}
+  .cv-col .cv-article-link {white-space:normal}
+}
